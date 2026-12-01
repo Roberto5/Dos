@@ -1,0 +1,84 @@
+README
+======
+
+## How to use
+
+The script automatically closes doors that do not contain the exclude string
+(`noClose` by default), after the configured timeout.
+
+You can set a custom timeout for an individual door in its Custom Data:
+
+```text
+timeout 10
+```
+
+## Airlock manager
+
+### Simple airlock
+
+You need two doors. Add the following to their Custom Data:
+
+```text
+airlock: name
+int
+```
+
+Use `int` for the interior door and `ext` for the exterior door.
+
+### Airlock with a vent
+
+You need two doors and one or more air vents. A light, merge block, or
+exterior/hangar vent is optional.
+
+Use the same configuration as for a simple airlock. Names are case-sensitive.
+
+- Put air vents in a group named `name Vent`.
+- Put lights in a group named `name Light`.
+- When the airlock is pressurized, the exterior door is locked.
+- Add a button inside the airlock that runs the programmable block with
+  `pressurize name`.
+- Add a button outside the airlock that runs the programmable block with
+  `depressurize name`.
+
+If you add the parameter `hangar: nameOfHangar`, the airlock will deactivate
+when the hangar vent detects oxygen.
+
+If your airlock is an airlock docking port with a merge block, you can add
+`merge: nameOfMergeBlockWithoutSpace` to the Custom Data.
+
+## Hangar manager
+
+You need a hangar door. If it is a gate, you must add `isAnHangarDoor` to its
+Custom Data.
+
+- Put all hangar doors in a group named `name`.
+- Add `hangar: name` to the hangar door's Custom Data.
+- Put the air vent in a group named `name Vent`.
+- Optionally, put a light in a group named `name Light`.
+- Optionally, set `externalVent: nameOfVent` in the Custom Data.
+
+Run the programmable block with `open name`, `close name`, or `toggle name` to
+open, close, or toggle the hangar.
+
+## Oxygen tank manager
+
+To depressurize a large hangar, you need one or more empty oxygen tanks. You
+can connect these vacuum tanks to a connector named `Valve`.
+
+The script opens this valve only when depressurizing or pressurizing an airlock
+or hangar.
+
+## Default parameters
+
+```text
+CloseTimeout 2       // seconds before closing the door
+TimeoutVacum 5        // seconds to try to depressurize the room
+ExcludeString noClose // string used to exclude a door from closing
+
+// Light parameters
+dePressColor 255,40,40
+PressColor 80,160,255
+dePressBlinkLength 50
+PressBlinkLength 100
+blinkInterval 0.8
+```

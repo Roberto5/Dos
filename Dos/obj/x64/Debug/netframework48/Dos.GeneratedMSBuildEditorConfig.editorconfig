@@ -1,0 +1,13 @@
+is_global = true
+build_property.ProjectDir = /home/Roberto/workspace/Dos/Dos/
+build_property.ProjectDir = /home/Roberto/workspace/Dos/Dos/
+build_property.Mdk-IgnorePaths = obj/**/*;MDK/**/*;**/*.debug.cs
+build_property.RootNamespace = IngameScript
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+
+[/var/home/Roberto/workspace/Dos/Dos/log.cs]
+build_metadata.Compile.MdkProjectFile = true
+
+[/var/home/Roberto/workspace/Dos/Dos/Program.cs]
+build_metadata.Compile.MdkProjectFile = true
