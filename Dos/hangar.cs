@@ -134,7 +134,7 @@ namespace IngameScript
                         int separator = line.IndexOf(':');
                         if (separator <= 0 || separator == line.Length - 1) continue;
                         string name = line.Substring(0, separator);
-                        string value = line.Substring(separator).Trim();
+                        string value = line.Substring(separator+1).Trim();
                         switch (name)
                         {
                             case "hangar":
