@@ -1,5 +1,4 @@
 output/
-bin/
-obj/
+*.cache
 *.dll
 *.pdb
