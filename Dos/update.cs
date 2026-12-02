@@ -43,7 +43,7 @@ namespace IngameScript
             foreach (IMyDoor door in A)
             {
                 temp = null;
-                //is an hangar door
+                // Is a hangar door
                 if ((door.GetType().Name == "MyAirtightHangarDoor") || (door.CustomData.Contains("isAnHangarDoor")))
                 {
                     HangarData hdata=new HangarData(door.CustomData);
@@ -55,7 +55,7 @@ namespace IngameScript
                         }
                     }
                 }
-                //is a door
+                // Is a regular door
                 if ((door.GetType().Name != "MyAirtightHangarDoor") && (!door.CustomData.Contains("isAnHangarDoor")) )
                 {
                     temp = new Door(door, -1);
@@ -63,20 +63,20 @@ namespace IngameScript
                     kd++;
                 }
 
-                //find airlock
+                // Find airlock
                 if (temp != null)
                 {
                     if (temp.data.airlock != "")
-                    {//found airlock
+                    {// Airlock found
                         String name = temp.data.airlock;
                         int k = Airlock.Find(name, airlock);
                         if (k == -1)
                         {
-                            //Echo("new airlock " + name);
+                            
                             airlock.Add(new Airlock(name));
                             k = airlock.Count - 1;
                         }
-                        //has hangar
+                        // Has hangar
                         if (temp.data.hangar != "")
                         {
                             List<IMyTerminalBlock> temph = getBlocks(temp.data.hangar + " Vent");
@@ -85,8 +85,7 @@ namespace IngameScript
                                 airlock[k].HangarVent = temph.ConvertAll(x => x as IMyAirVent);
                             }
                         }
-                        //has a 
-                        //has merge
+                        // Has a merge block
                         if (temp.data.merge != "")
                         {
                             IMyTerminalBlock merge = MyGTS.GetBlockWithName(temp.data.merge);

@@ -124,17 +124,17 @@ namespace IngameScript
             }
             public static void Controll(List<Airlock> airlocks)
             {
-                // ************************************************* airlock controll ********************************************************
+                // ************************************************* Airlock control ********************************************************
                 foreach (Airlock a in airlocks)
                 {
-                    //recupero le info sull'ossigeno
+                    // Retrieve oxygen information
                     Oxigen oxi = new Oxigen()
                     {
                         hangar = 0,
                         airlock = 0,
                         external = 0
                     };
-                    //float air = 0;//hangar air level
+                    //float air = 0;// Hangar oxygen level
                     bool hangarVent = false;
                     if (a.HangarVent.Count > 0)
                     {
@@ -145,17 +145,17 @@ namespace IngameScript
                     {
                         oxi.airlock = a.Vent[0].GetOxygenLevel();
                     }
-                    //oxigen external
+                    // External oxygen
                     if (ExternalVent != null)
                     {
                         oxi.external = ExternalVent.GetOxygenLevel();
                     }
                     /*
-                    l'arilock è attivo se:
-                    -ha almeno 1 porta interna e una esterna
-                    -all'esterno c'è ossigeno >0.9
-                    -nell'hangar c'è ossigeno >0.5
-                    -il merge è collegato
+                    The airlock is active if:
+                    - It has at least one interior door and one exterior door
+                    - External oxygen is below 0.8
+                    - Hangar oxygen is below 0.5
+                    - The ship is not connected by the merge block
                     */
                     a.enabled = (a.intDoor.Count > 0)
                         && (a.extDoor.Count > 0)
@@ -164,34 +164,24 @@ namespace IngameScript
                         && !(a.merge?.IsConnected == true);
 
 
-                    //****** controll if ship is docking
+                    //****** Check if the ship is docking
                     bool docked = false;
                     if (a.merge != null) docked = a.merge.IsConnected;
 
 
-                    //has interior and exterior door?
+                    // Has interior and exterior doors?
                     if (a.enabled)
                     {
-                        // has vent?
+                        // Has vent?
                         if (a.Vent.Count > 0)
                         {
-                            //float ox = a.Vent[0].GetOxygenLevel();
-                            //@todo ripensare la valvola
-                            /*if ((a.Vent[0].Status == VentStatus.Depressurizing) && (ox > 0))
-                            {
-                                valve.Open(a.name);
-                            }
-                            if (ox == 0)
-                            {
-                                valve.Close(a.name);
-                            }*/
-                            //color change with pressure
+                            // Change color according to pressure
                             Color c = new Color(255, 255 * oxi.airlock, 255 * oxi.airlock);
                             for (int j = 0; j < a.Light.Count; j++)
                                 a.Light[j].Color = c;
                             if (!a.Vent[0].CanPressurize || (oxi.airlock < 0.5))
                             {
-                                //lock int door
+                                // Lock interior door
                                 LockDoor(a.intDoor);
                                 UnlockDoor(a.extDoor);
                             }
@@ -202,23 +192,23 @@ namespace IngameScript
                             }
                         }
                         else
-                        {//************************************************************************** no vent ********************************************************
-                            // if int is open close ext and lock
-                            // if ext is open close int and lock
-                            //interior check
+                        {//************************************************************************** No vent ********************************************************
+                            // If the interior is open, close and lock the exterior
+                            // If the exterior is open, close and lock the interior
+                            // Interior check
                             bool intClose = true, extClose = true;
                             for (int j = 0; j < a.intDoor.Count && intClose; j++)
                             {
                                 intClose = Doors[a.intDoor[j]].isClosed();
                             }
-                            //exterior check
+                            // Exterior check
                             for (int j = 0; j < a.extDoor.Count && extClose; j++)
                             {
                                 extClose = Doors[a.extDoor[j]].isClosed();
                             }
                             if (intClose)
-                            { //ind door is closed
-                                // unlock ext door
+                            { // Interior door is closed
+                                // Unlock exterior door
                                 UnlockDoor(a.extDoor);
                             }
                             else
@@ -226,8 +216,8 @@ namespace IngameScript
                                 LockDoor(a.extDoor);
                             }
                             if (extClose)
-                            { //ext door is closed
-                                // unlock int door
+                            { // Exterior door is closed
+                                // Unlock interior door
                                 UnlockDoor(a.intDoor);
                             }
                             else
@@ -245,7 +235,7 @@ namespace IngameScript
                         UnlockDoor(a.intDoor);
                         UnlockDoor(a.extDoor);
                         a.SetVent(false);
-                        //when open a door open all door
+                        // When a door opens, open all doors
                         bool openingOrOpen = false;
                         foreach (int index in a.intDoor)
                             if (Doors[index].isOpeningOrOpen()) openingOrOpen = true;
@@ -258,9 +248,9 @@ namespace IngameScript
                             foreach (int index in a.extDoor) Doors[index].open();
                         }
                     }
-                    if (a?.LCDs.Count > 0) //***** write lcd
+                    if (a?.LCDs.Count > 0) //***** Write to LCD
                     {
-                        //controllare lo stile
+                        // Check the display style
                         String text = "";
                         bool DcloseInt = true;
                         for (int i = 0; (i < a.intDoor.Count) && DcloseInt; i++)

@@ -1,12 +1,12 @@
-README
+Usage
 ======
 
 ## How to use
 
-The script automatically closes doors that do not contain the exclude string
-`noClose` in custom data after the configured timeout.
+After the configured timeout, the script automatically closes any door whose
+Custom Data does not contain the exclusion string `noClose`.
 
-You can set a custom timeout for an individual door in its Custom Data:
+To set a custom timeout for an individual door, add this to its Custom Data:
 
 ```text
 timeout 10
@@ -16,54 +16,54 @@ timeout 10
 
 ### Simple airlock
 
-You need two doors. Add the following to their Custom Data:
+You need two doors. Add the following to the interior door's Custom Data:
 
 ```text
 airlock: name
 int
 ```
 
-Use `int` for the interior door and `ext` for the exterior door.
+For the exterior door, use `ext` instead of `int`.
 
 ### Airlock with a vent
 
-You need two doors and one or more air vents. A light, merge block, or
-exterior/hangar vent is optional.
+You need two doors and at least one air vent. You can also add a light, a merge
+block, or an exterior (hangar) vent.
 
 Use the same configuration as for a simple airlock. Names are case-sensitive.
 
-- Put air vents in a group named `name Vent`.
-- Put lights in a group named `name Light`.
+- Put the air vents in a group named `name Vent`.
+- Put any lights in a group named `name Light`.
 - When the airlock is pressurized, the exterior door is locked.
-- Add a button inside the airlock that runs the programmable block with
-  `pressurize name`.
-- Add a button outside the airlock that runs the programmable block with
-  `depressurize name`.
+- Add a button inside the airlock that runs the programmable block with the
+  command `pressurize name`.
+- Add a button outside the airlock that runs the programmable block with the
+  command `depressurize name`.
 
-If you add the parameter `hangar: nameOfHangar`, the airlock will deactivate
-when the hangar vent detects oxygen.
+If you set `hangar: nameOfHangar`, the airlock is deactivated when the hangar
+vent detects oxygen.
 
-If your airlock is an airlock docking port with a merge block, you can add
+For an airlock docking port that uses a merge block, add
 `merge: nameOfMergeBlockWithoutSpace` to the Custom Data.
 
-### custom data on door airlock
+### Airlock door Custom Data
 
-
-- `airlock: name` the name of airlock
-- `int` or `ext` is a internal or external door
-- `hangar: nameOfHangar` the name of hangar for disable airlock
-- `merge: nameOfMergeBlockWithoutSpace` name of merge block for airlock with merge block
-- `timeout: n` set a custom timeout for this door
-- `noclose` //disable automatic close
-- `isAnHangarDoor` per far riconoscere allo script i blocchi gate
+- `airlock: name`: sets the airlock's name.
+- `int` or `ext`: identifies the interior or exterior door.
+- `hangar: nameOfHangar`: identifies the hangar that deactivates the airlock.
+- `merge: nameOfMergeBlockWithoutSpace`: identifies the merge block used by
+  the airlock.
+- `timeout: n`: sets a custom timeout for this door.
+- `noclose`: disables automatic closing for this door.
+- `isAnHangarDoor`: tells the script to recognize gate blocks as hangar doors.
 
 ## Hangar manager
 
-You need a hangar door. If it is a gate, you must add `isAnHangarDoor` to its
-Custom Data.
+You need at least one hangar door. If the door is a gate, add
+`isAnHangarDoor` to its Custom Data.
 
-- Put all hangar doors in a group named `name`.
-- Add `hangar: name` to at least one hangar door's Custom Data.
+- Put all the hangar doors in a group named `name`.
+- Add `hangar: name` to the Custom Data of at least one hangar door.
 - Put the air vent in a group named `name Vent`.
 - Optionally, put a light in a group named `name Light`.
 - Optionally, set `externalVent: nameOfVent` in the Custom Data.
@@ -73,14 +73,15 @@ open, close, or toggle the hangar.
 
 ## External air vent
 
-Place an air vent on the outside and add `[externalVent]` to its name to disable airlocks when there is oxygen outside.
+Place an air vent outside and add `[externalVent]` to its name to disable
+airlocks when oxygen is detected outside.
 
 ## Default parameters
 
 ```text
-CloseTimeout 3       // seconds before closing the door
+CloseTimeout 3       // seconds to wait before closing a door
 TimeoutVacum 5        // seconds to try to depressurize the room
-ExcludeString noClose // string used to exclude a door from closing
+ExcludeString noClose // string that prevents a door from closing
 
 // Light parameters
 dePressColor 255,40,40

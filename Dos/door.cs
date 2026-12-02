@@ -37,8 +37,8 @@ namespace IngameScript
                 this.id = obj.EntityId;
                 this.time = time;
                 this.obj = obj;
-                this.data=new DoorData(obj.CustomData);
-                this.timeout=this.data.timeout;
+                this.data = new DoorData(obj.CustomData);
+                this.timeout = this.data.timeout;
             }
             public void Lock()
             {
@@ -75,14 +75,14 @@ namespace IngameScript
 
         class DoorData
         {
-            /*airlock: name   // the name of airlock
-    -int or ext  // is a internal or external door
-    -hangar: nameOfHangar  // the name of hangar for disable airlock
-    -merge: nameOfMergeBlockWithoutSpace //name of merge block for airlock with merge block
-    -externalVent: nameOfVentWithoutSpace // for disable airlock is ship is in oxygen atmosphere
-    -timeout: n  // set a custom timeout for this door
-    -noclose //disable automatic close
-    -isAnHangarDoor // for gate*/
+            /*airlock: name   // Name of the airlock
+    -int or ext  // Indicates whether this is an interior or exterior door
+    -hangar: nameOfHangar  // Name of the hangar used to disable the airlock
+    -merge: nameOfMergeBlockWithoutSpace // Name of the merge block used by the airlock
+    -externalVent: nameOfVentWithoutSpace // Name of the vent used to disable the airlock in an oxygen atmosphere
+    -timeout: n  // Sets a custom timeout for this door
+    -noclose // Disables automatic closing
+    -isAnHangarDoor // Marks the door as a hangar gate*/
             public string airlock = "";
             public DoorType type = DoorType.None;
             public string hangar = "";
@@ -101,8 +101,8 @@ namespace IngameScript
                         string line = lines[i].Trim();
                         if (line.Length == 0) continue;
                         // Find the first : character to separate name and value
-                        int separator =  line.IndexOf(':');
-                        //gestisco il fatto che non ha trovato il separatore
+                        int separator = line.IndexOf(':');
+                        // Handle lines that do not contain a separator
                         if (separator <= 0 || separator == line.Length - 1)
                         {
                             switch (line)
@@ -125,8 +125,8 @@ namespace IngameScript
                             continue;
                         }
                         string name = line.Substring(0, separator);
-                        string value = line.Substring(separator+1).Trim();
-                        int intvalue=0;
+                        string value = line.Substring(separator + 1).Trim();
+                        int intvalue = 0;
                         switch (name)
                         {
                             case "airlock":

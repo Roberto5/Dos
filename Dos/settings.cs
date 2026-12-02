@@ -23,7 +23,7 @@ namespace IngameScript
 {
     public partial class Program : MyGridProgram
     {
-        // **********************setting *************
+        // ********************** Settings *************
         struct Settings
         {
             public int CloseTimeout;
@@ -61,7 +61,7 @@ namespace IngameScript
                 PressBlinkLength = source.PressBlinkLength;
                 blinkInterval = source.blinkInterval;
             }
-            //to string override
+            // ToString override
             public override string ToString()
             {
                 return "CloseTimeout: " + CloseTimeout + "\n" +

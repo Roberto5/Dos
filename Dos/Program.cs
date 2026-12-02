@@ -23,7 +23,7 @@ namespace IngameScript
 {
     public partial class Program : MyGridProgram
     {
-        //default setting
+        // Default settings
         static readonly Settings defaultSettings = new Settings()
         {
             CloseTimeout = 3,
@@ -36,11 +36,11 @@ namespace IngameScript
             blinkInterval = .8f
         };
         //******************************************
-        // lo script inizia qui, non modificare.
-        //globals
+        // The script starts here; do not modify this section.
+        // Globals
         static readonly CustomDataSettings Default = new CustomDataSettings(defaultSettings);
         static List<Door> Doors = new List<Door>();
-        //custom data
+        // Custom data
         static readonly string defaultCustomData = Default.ToString();
         List<Airlock> airlock = new List<Airlock>();
         static int time = 0;
@@ -78,7 +78,7 @@ namespace IngameScript
                 MyGTS.GetBlocksOfType(debugPanels, panel =>
                     panel.CustomName.IndexOf("[debug]", StringComparison.OrdinalIgnoreCase) >= 0);
                 foreach (IMyTextPanel panel in debugPanels)
-                    display.Add(panel);//@todo controllare al prossimo debug
+                    display.Add(panel);//@todo Check during the next debug session
             }
             catch (Exception e)
             {
@@ -97,7 +97,7 @@ namespace IngameScript
         //**************************************** MAIN ***************************
         public void Main(string argument, UpdateType updateSource)
         {
-            // ****************************************************************     Controll PB Param **********************************************************
+            // ****************************************************************     Control PB parameters **********************************************************
             bool closeAll = false;
             HangarDoors.ForEach(h => { if (h.opening) h.Open(); });
             HangarDoors.ForEach(h => { if (h.closing) h.Close(); });
@@ -152,43 +152,43 @@ namespace IngameScript
                     break;
             }
 
-            //********************************************************* update the list of doors ***********************************************
-            if ((argument == "update") || (updatetimer <= 0)) { UpdateDoor(); updatetimer = updateInterval; }///
+            //********************************************************* Update the list of doors ***********************************************
+            if ((argument == "update") || (updatetimer <= 0)) { UpdateDoor(); updatetimer = updateInterval; }
             updatetimer--;
-            //********************************************************* update open door list   *************************************************
+            //********************************************************* Update the open-door list *************************************************
             bool b = false;
-            //cerco se una porta è aperta
+            // Check whether a door is open
             foreach (Door door in Doors)
             {
-                if (closeAll) //chiudo tutto se c'è il comando
+                if (closeAll) // Close everything if the command was issued
                     door.close();
                 else
                 {
-                    if (door.isOpen()&& !door.data.noclose) //la porta è aperta
+                    if (door.isOpen()&& !door.data.noclose) // The door is open
                     {
                         b = true;
-                        //imposto il timer se non è impostato
+                        // Set the timer if it is not already set
                         if (door.time == -1) door.time = time + (door.timeout * 60);
                         else
                         {
-                            //controllo se il timer è scaduto
+                            // Check whether the timer has expired
                             if (time >= door.time) door.close();
                         }
                     }
-                    //tolgo il timer se la porta è chiusa
+                    // Clear the timer if the door is closed
                     if (door.isClosed()) door.time = -1;
                 }
             }
-            //update time
+            // Update time
             if (!b) time = 0;
             if (Runtime.UpdateFrequency == UpdateFrequency.Update1) time++;
             else time += 10;
-            //se c'è un time attivo aumento la frequenza
+            // Increase the update frequency if an open-door timer is active
             if (b) Runtime.UpdateFrequency = UpdateFrequency.Update1;
             else Runtime.UpdateFrequency = UpdateFrequency.Update10;
-            // ************************************************************************************* airlock controll ********************************************************
+            // ************************************************************************************* Airlock control ********************************************************
             Airlock.Controll(airlock);
-            // print log
+            // Print log
             L.Print();
         }
         //****************************************functions ******************************
@@ -211,7 +211,6 @@ namespace IngameScript
                 // Find the first : character to separate name and value
                 int separator = line.IndexOf(':');
                 // If no separator was found or the separator is at the start or end of the line, skip this line
-                //@todo se il valore è un bool, l'assenza di separatore allore è = true
                 if (separator <= 0 || separator == line.Length - 1) continue;
 
                 string name = line.Substring(0, separator);

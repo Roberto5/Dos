@@ -84,16 +84,14 @@ namespace IngameScript
                 this.closing = false;
                 if (!this.opening && (this.Doors?[0].Status != DoorStatus.Open)) this.t = time;
                 this.opening = this.Doors?[0].Status != DoorStatus.Open;
-                //depressurize hangar
+                // Depressurize hangar
                 L.Print("external vent :" + this.externalVent?[0].GetOxygenLevel(), "hangar");
                 if ((this.externalVent?[0].GetOxygenLevel() ?? 0) < 0.5)
                     this.Vent?.ForEach(v => { v.Depressurize = true; });
                 else this.Vent?.ForEach(v => { v.Depressurize = false; });
 
-                /*/open valve @todo rifare valve
-                if (this.Vent?[0].GetOxygenLevel() > 0) valve.Open(this.name);
-                else valve.Close(this.name);*/
-                //Timeoutvacum
+                
+                // Vacuum timeout
 
                 if (((this.Vent?[0].GetOxygenLevel() ?? 0) == 0) || (time > (Default.TimeoutVacum * 60) + this.t) || ((this.externalVent?[0].GetOxygenLevel() ?? 0) > 0.5))
                 {

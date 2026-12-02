@@ -29,7 +29,7 @@ namespace IngameScript
             public String name;
             public List<String> message = new List<string>();
             public static int dim = 5;
-            // limit the number of messages to store, if overflow is true, remove the first message when adding a new one
+            // Limit the number of stored messages; if overflow is true, remove the oldest message when a new one is added
             public bool overflow = false;
             public LogItem(string name, String message)
             {
@@ -38,7 +38,7 @@ namespace IngameScript
             }
             public void Add(String message)
             {
-                // remove the first if > dim
+                // Remove the oldest message if the limit is exceeded
                 if ((this.message.Count >= LogItem.dim) && this.overflow) this.message.RemoveAt(0); 
                 this.message.Add(message);
             }
