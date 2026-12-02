@@ -23,7 +23,8 @@ namespace IngameScript
 {
     public partial class Program : MyGridProgram
     {
-struct Settings
+        // **********************setting *************
+        struct Settings
         {
             public int CloseTimeout;
             public int TimeoutVacum;

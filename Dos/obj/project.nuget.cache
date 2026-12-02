@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "TYLNjyVjWYg=",
+  "dgSpecHash": "l2nyXqkYZZI=",
   "success": true,
-  "projectFilePath": "/home/Roberto/workspace/Dos/Dos/Dos.csproj",
+  "projectFilePath": "/var/home/Roberto/workspace/Dos/Dos/Dos.csproj",
   "expectedPackageFiles": [
     "/home/Roberto/.nuget/packages/mal.mdk2.pbanalyzers/2.2.1/mal.mdk2.pbanalyzers.2.2.1.nupkg.sha512",
     "/home/Roberto/.nuget/packages/mal.mdk2.pbpackager/2.3.3/mal.mdk2.pbpackager.2.3.3.nupkg.sha512",

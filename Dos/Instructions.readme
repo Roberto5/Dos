@@ -46,6 +46,18 @@ when the hangar vent detects oxygen.
 If your airlock is an airlock docking port with a merge block, you can add
 `merge: nameOfMergeBlockWithoutSpace` to the Custom Data.
 
+custom data on door airlock
+
+
+-airlock: name   // the name of airlock
+-int or ext  // is a internal or external door
+-hangar: nameOfHangar  // the name of hangar for disable airlock
+-merge: nameOfMergeBlockWithoutSpace //name of merge block for airlock with merge block
+-externalVent: nameOfVentWithoutSpace // for disable airlock is ship is in oxygen atmosphere
+-timeout: n  // set a custom timeout for this door
+-noclose //disable automatic close
+-isAnHangarDoor // for gate
+
 ## Hangar manager
 
 You need a hangar door. If it is a gate, you must add `isAnHangarDoor` to its
@@ -82,3 +94,21 @@ dePressBlinkLength 50
 PressBlinkLength 100
 blinkInterval 0.8
 ```
+
+
+## Commands
+
+Run the programmable block with one of these commands:
+
+### Hangar commands
+
+- `open <hangar-name>`: open the named hangar.
+- `close <hangar-name>`: close the named hangar.
+- `close`: close all doors.
+- `toggle <hangar-name>`: toggle the named hangar between open and closed.
+
+### Airlock commands
+
+- `pressurize <airlock-name>`: pressurize the named airlock.
+- `depressurize <airlock-name>`: depressurize the named airlock.
+- `toggleVent <airlock-name>`: toggle the vent state of the named airlock.

@@ -6,6 +6,15 @@ build_property.RootNamespace = IngameScript
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 
+[/var/home/Roberto/workspace/Dos/Dos/airlock.cs]
+build_metadata.Compile.MdkProjectFile = true
+
+[/var/home/Roberto/workspace/Dos/Dos/door.cs]
+build_metadata.Compile.MdkProjectFile = true
+
+[/var/home/Roberto/workspace/Dos/Dos/hangar.cs]
+build_metadata.Compile.MdkProjectFile = true
+
 [/var/home/Roberto/workspace/Dos/Dos/log.cs]
 build_metadata.Compile.MdkProjectFile = true
 
@@ -13,4 +22,7 @@ build_metadata.Compile.MdkProjectFile = true
 build_metadata.Compile.MdkProjectFile = true
 
 [/var/home/Roberto/workspace/Dos/Dos/settings.cs]
+build_metadata.Compile.MdkProjectFile = true
+
+[/var/home/Roberto/workspace/Dos/Dos/update.cs]
 build_metadata.Compile.MdkProjectFile = true
