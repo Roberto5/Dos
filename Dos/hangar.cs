@@ -1,3 +1,4 @@
+// <mdk sortorder="4" />
 using Sandbox.Game.EntityComponents;
 using Sandbox.ModAPI.Ingame;
 using Sandbox.ModAPI.Interfaces;

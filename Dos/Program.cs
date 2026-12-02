@@ -1,4 +1,5 @@
-﻿using Sandbox.Game.EntityComponents;
+﻿// <mdk sortorder="1" />
+using Sandbox.Game.EntityComponents;
 using Sandbox.ModAPI.Ingame;
 using Sandbox.ModAPI.Interfaces;
 using SpaceEngineers.Game.ModAPI.Ingame;
@@ -19,10 +20,14 @@ using VRage.Game.ModAPI.Ingame.Utilities;
 using VRage.Game.ObjectBuilders.Definitions;
 using VRageMath;
 
+
+
 namespace IngameScript
 {
     public partial class Program : MyGridProgram
     {
+        
+        #region mdk preserve
         // Default settings
         static readonly Settings defaultSettings = new Settings()
         {
@@ -37,6 +42,10 @@ namespace IngameScript
         };
         //******************************************
         // The script starts here; do not modify this section.
+        // goto https://github.com/Roberto5/Dos for source code and documentation.
+        #endregion
+        
+        
         // Globals
         static readonly CustomDataSettings Default = new CustomDataSettings(defaultSettings);
         static List<Door> Doors = new List<Door>();

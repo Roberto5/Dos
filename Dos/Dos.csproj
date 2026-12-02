@@ -26,4 +26,9 @@
     <AdditionalFiles Include="Instructions.readme" />
     <AdditionalFiles Include="thumb.png" />
   </ItemGroup>
+  <Target Name="CopyMdkOutput" AfterTargets="MdkPack">
+    <Copy
+      SourceFiles="/home/Roberto/.local/share/Steam/steamapps/compatdata/244850/pfx/drive_c/users/steamuser/AppData/Roaming/SpaceEngineers/IngameScripts/local/Dos/script.cs"
+      DestinationFiles="/home/Roberto/workspace/Dos/dos.cs" />
+  </Target>
 </Project>
