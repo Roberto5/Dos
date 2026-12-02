@@ -1,3 +1,4 @@
+using KeenSoftwareHouse.Library.Extensions;
 using Sandbox.Game.EntityComponents;
 using Sandbox.ModAPI.Ingame;
 using Sandbox.ModAPI.Interfaces;
@@ -24,11 +25,11 @@ namespace IngameScript
     public partial class Program : MyGridProgram
     {
         struct Oxigen
-                    {
-                        public float hangar;
-                        public float airlock;
-                        public float external;
-                    }
+        {
+            public float hangar;
+            public float airlock;
+            public float external;
+        }
         class Airlock
         {
             public String name { get; }
@@ -39,9 +40,11 @@ namespace IngameScript
             public List<IMyAirVent> HangarVent = new List<IMyAirVent>();
             public IMyShipMergeBlock merge { get; private set; }
             public List<IMyTextPanel> LCDs { get; private set; } = new List<IMyTextPanel>();
+            public bool enabled = false;
             public Airlock(String name)
             {
                 this.name = name;
+
                 List<IMyTerminalBlock> blocks = new List<IMyTerminalBlock>();
                 blocks = getBlocks(name + " Vent");
                 if (blocks != null) this.Vent.AddList(blocks.ConvertAll<IMyAirVent>(i => i as IMyAirVent));
@@ -125,11 +128,11 @@ namespace IngameScript
                 foreach (Airlock a in airlocks)
                 {
                     //recupero le info sull'ossigeno
-                    Oxigen oxi= new Oxigen()
+                    Oxigen oxi = new Oxigen()
                     {
-                        hangar=0,
-                        airlock=0,
-                        external=0
+                        hangar = 0,
+                        airlock = 0,
+                        external = 0
                     };
                     //float air = 0;//hangar air level
                     bool hangarVent = false;
@@ -143,18 +146,33 @@ namespace IngameScript
                         oxi.airlock = a.Vent[0].GetOxygenLevel();
                     }
                     //oxigen external
+                    oxi.external = ExternalVent.GetOxygenLevel();
+                    /*
+                    l'arilock è attivo se:
+                    -ha almeno 1 porta interna e una esterna
+                    -all'esterno c'è ossigeno >0.9
+                    -nell'hangar c'è ossigeno >0.5
+                    -il merge è collegato
+                    */
+                    a.enabled = (a.intDoor.Count > 0)
+                        && (a.extDoor.Count > 0)
+                        && (oxi.external < 0.8)
+                        && (oxi.hangar < 0.5)
+                        && !(a.merge?.IsConnected == true);
+
+
                     //****** controll if ship is docking
                     bool docked = false;
                     if (a.merge != null) docked = a.merge.IsConnected;
 
 
                     //has interior and exterior door?
-                    if ((!docked) && (oxi.hangar < 0.5) && (a.intDoor.Count > 0) && (a.extDoor.Count > 0))
+                    if (a.enabled)
                     {
                         // has vent?
                         if (a.Vent.Count > 0)
                         {
-                            float ox = a.Vent[0].GetOxygenLevel();
+                            //float ox = a.Vent[0].GetOxygenLevel();
                             //@todo ripensare la valvola
                             /*if ((a.Vent[0].Status == VentStatus.Depressurizing) && (ox > 0))
                             {
@@ -164,16 +182,17 @@ namespace IngameScript
                             {
                                 valve.Close(a.name);
                             }*/
-                            Color c = new Color(255, 255 * ox, 255 * ox);
+                            //color change with pressure
+                            Color c = new Color(255, 255 * oxi.airlock, 255 * oxi.airlock);
                             for (int j = 0; j < a.Light.Count; j++)
                                 a.Light[j].Color = c;
-                            if (!a.Vent[0].CanPressurize || (a.Vent[0].GetOxygenLevel() < 0.5))
+                            if (!a.Vent[0].CanPressurize || (oxi.airlock < 0.5))
                             {
                                 //lock int door
                                 LockDoor(a.intDoor);
                                 UnlockDoor(a.extDoor);
                             }
-                            if (a.Vent[0].GetOxygenLevel() > 0.5)
+                            if (oxi.airlock > 0.5)
                             {
                                 UnlockDoor(a.intDoor);
                                 LockDoor(a.extDoor);
@@ -218,12 +237,27 @@ namespace IngameScript
                     }
                     else
                     {
+                        
                         a.SetLight("disabled");
                         UnlockDoor(a.intDoor);
                         UnlockDoor(a.extDoor);
+                        a.SetVent(false);
+                        //when open a door open all door
+                        bool openingOrOpen = false;
+                        foreach (int index in a.intDoor)
+                            if (Doors[index].isOpeningOrOpen()) openingOrOpen = true;
+                        foreach (int index in a.extDoor)
+                            if (Doors[index].isOpeningOrOpen()) openingOrOpen = true;
+
+                        if (openingOrOpen)
+                        {
+                            foreach (int index in a.intDoor) Doors[index].open();
+                            foreach (int index in a.extDoor) Doors[index].open();
+                        }
                     }
                     if (a?.LCDs.Count > 0) //***** write lcd
                     {
+                        //controllare lo stile
                         String text = "";
                         bool DcloseInt = true;
                         for (int i = 0; (i < a.intDoor.Count) && DcloseInt; i++)
@@ -233,7 +267,7 @@ namespace IngameScript
                             DcloseExt = Doors[a.extDoor[i]].isClosed();
                         if (!DcloseInt) text += "Interior door open\n";
                         if (!DcloseExt) text += "Exterior door open\n";
-                        if (a.Vent.Count > 0) text += "Oxygen :" + (oxi.airlock * 100) + "%\n";
+                        if (a.Vent.Count > 0) text += "Oxygen :" + Math.Round(oxi.airlock * 100, 2) + "%\n";
                         if (hangarVent) text += "Hangar oxygen :" + Math.Round(oxi.hangar * 100, 2) + "%\n";
                         if (a.merge != null) text += "Dock " + (docked ? "connected" : "not connected") + "\n";
                         foreach (IMyTextPanel panel in a.LCDs)

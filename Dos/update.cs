@@ -32,7 +32,14 @@ namespace IngameScript
             airlock = null;
             airlock = new List<Airlock>();
             HangarDoors.Clear();
+            ExternalVent = null;
+            List<IMyAirVent> externalVents = new List<IMyAirVent>();
+            MyGTS.GetBlocksOfType(externalVents, vent =>
+                vent.CustomName.IndexOf("[externalVent]", StringComparison.OrdinalIgnoreCase) >= 0);
+            if (externalVents.Count > 0)
+                ExternalVent = externalVents[0];
             Door temp = null;
+            
             foreach (IMyDoor door in A)
             {
                 temp = null;
@@ -78,6 +85,7 @@ namespace IngameScript
                                 airlock[k].HangarVent = temph.ConvertAll(x => x as IMyAirVent);
                             }
                         }
+                        //has a 
                         //has merge
                         if (temp.data.merge != "")
                         {

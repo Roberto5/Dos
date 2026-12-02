@@ -61,6 +61,16 @@ namespace IngameScript
             {
                 return this.obj.Status == DoorStatus.Open;
             }
+            public bool isOpeningOrOpen()
+            {
+                return this.obj.Status == DoorStatus.Opening ||
+                       this.obj.Status == DoorStatus.Open;
+            }
+
+            public void open()
+            {
+                this.obj.OpenDoor();
+            }
         }
 
         class DoorData

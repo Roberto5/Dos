@@ -54,6 +54,7 @@ namespace IngameScript
             External = 2
         }
         static Log L;
+        static IMyAirVent ExternalVent;
         public Program()
         {
             if (Me.CustomData.Trim() == "")

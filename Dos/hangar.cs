@@ -70,7 +70,7 @@ namespace IngameScript
                     }
                 }*/
                 this.externalVent=getBlocks(this.data.externalVent)?.ConvertAll(x => x as IMyAirVent) ?? new List<IMyAirVent>();
-                
+                if (ExternalVent != null) this.externalVent.Add(ExternalVent);
                 this.t = time;
             }
             public void Toggle()
