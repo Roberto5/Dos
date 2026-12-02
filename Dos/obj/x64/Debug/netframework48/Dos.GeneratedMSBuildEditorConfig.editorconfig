@@ -11,3 +11,6 @@ build_metadata.Compile.MdkProjectFile = true
 
 [/var/home/Roberto/workspace/Dos/Dos/Program.cs]
 build_metadata.Compile.MdkProjectFile = true
+
+[/var/home/Roberto/workspace/Dos/Dos/settings.cs]
+build_metadata.Compile.MdkProjectFile = true

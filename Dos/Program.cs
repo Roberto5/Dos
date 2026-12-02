@@ -23,56 +23,34 @@ namespace IngameScript
 {
     public partial class Program : MyGridProgram
     {
-
-        class CustomDataSettings
+        Settings defaultSettings = new Settings()
         {
-            public int CloseTimeout = 3;
-            public int TimeoutVacum = 5;
-            public string ExcludeString = "noClose";
-            public Color dePressColor = new Color(255, 40, 40);
-            public Color PressColor = new Color(80, 160, 255);
-            public float dePressBlinkLength = 50f;
-            public float PressBlinkLength = 100f;
-            public float blinkInterval = .8f;
-
-            public CustomDataSettings()
-            {
-            }
-
-            public CustomDataSettings(CustomDataSettings source)
-            {
-                CloseTimeout = source.CloseTimeout;
-                TimeoutVacum = source.TimeoutVacum;
-                ExcludeString = source.ExcludeString;
-                dePressColor = source.dePressColor;
-                PressColor = source.PressColor;
-                dePressBlinkLength = source.dePressBlinkLength;
-                PressBlinkLength = source.PressBlinkLength;
-                blinkInterval = source.blinkInterval;
-            }
-        }
+            CloseTimeout = 3,
+            TimeoutVacum = 5,
+            ExcludeString = "noClose",
+            dePressColor = new Color(255, 40, 40),
+            PressColor = new Color(80, 160, 255),
+            dePressBlinkLength = 50f,
+            PressBlinkLength = 100f,
+            blinkInterval = .8f
+        };
+        
 
         static readonly CustomDataSettings Default = new CustomDataSettings();
 
         //custom data
-        static readonly string defaultCustomData = "CloseTimeout 3\n" +
-        "TimeoutVacum 5\n" +
-        "ExcludeString noClose\n" +
-        "dePressColor 255,40,40\n" +
-        "PressColor 80,160,255\n" +
-        "dePressBlinkLength 50\n" +
-        "PressBlinkLength 100\n" +
-        "blinkInterval 0.8";
+        static readonly string defaultCustomData = Default.ToString();
         
         public Program()
         {
-            if ((Me.CustomData == "") || (Me.CustomData == defaultCustomData))
+            if (Me.CustomData.Trim() == "")
             {
                 Me.CustomData = defaultCustomData;
             }
             else
             {
                 ReadCustomData(Me.CustomData, Default);
+                Me.CustomData = Default.ToString();
             }
             Runtime.UpdateFrequency = UpdateFrequency.Update10;
             mEcho = Echo;

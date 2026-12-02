@@ -23,3 +23,4 @@
 /var/home/Roberto/workspace/Dos/Dos/obj/Debug/netframework48/Dos.csproj.Up2Date
 /var/home/Roberto/workspace/Dos/Dos/obj/Debug/netframework48/Dos.dll
 /var/home/Roberto/workspace/Dos/Dos/obj/Debug/netframework48/Dos.pdb
+/var/home/Roberto/workspace/Dos/Dos/obj/Debug/netframework48/Dos.sourcelink.json

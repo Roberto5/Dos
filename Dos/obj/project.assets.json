@@ -2045,11 +2045,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/var/home/Roberto/workspace/Dos/Dos/Dos.csproj",
+      "projectUniqueName": "/home/Roberto/workspace/Dos/Dos/Dos.csproj",
       "projectName": "Dos",
-      "projectPath": "/var/home/Roberto/workspace/Dos/Dos/Dos.csproj",
+      "projectPath": "/home/Roberto/workspace/Dos/Dos/Dos.csproj",
       "packagesPath": "/home/Roberto/.nuget/packages/",
-      "outputPath": "/var/home/Roberto/workspace/Dos/Dos/obj/",
+      "outputPath": "/home/Roberto/workspace/Dos/Dos/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/Roberto/.nuget/NuGet/NuGet.Config"
