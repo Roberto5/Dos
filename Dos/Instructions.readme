@@ -1,185 +1,109 @@
-# Door, airlock e hangar manager
+README
+======
 
-Script per il Programmable Block di *Space Engineers*. Gestisce la chiusura
-automatica delle porte, gli interblocchi degli airlock e l'apertura degli
-hangar. Il PB rileva i blocchi sulla propria griglia: posizionalo quindi sulla
-griglia che contiene le porte da controllare.
+## How to use
 
-## Installazione e avvio
+The script automatically closes doors that do not contain the exclude string
+`noClose` in custom data after the configured timeout.
 
-1. Compila/esporta lo script e inseriscilo in un Programmable Block.
-2. Configura i blocchi e i relativi gruppi come descritto sotto.
-3. Esegui il PB. Per impartire un comando, passagli il testo indicato nella
-   sezione [Comandi](#comandi).
-
-Il controllo delle porte e degli airlock viene eseguito automaticamente.
-Il comando `update` forza una nuova scansione dei blocchi e dei gruppi.
-
-## Chiusura automatica delle porte
-
-Le porte normali aperte vengono chiuse dopo `CloseTimeout` secondi. Per
-escludere una porta dalla chiusura automatica, aggiungi questa riga ai suoi
-Custom Data:
+You can set a custom timeout for an individual door in its Custom Data:
 
 ```text
-noclose
+timeout 10
 ```
 
-Il timeout è espresso in secondi. Sebbene il campo porta `timeout` sia
-riconosciuto dal codice, il parser attuale non riesce a convertirne il valore:
-le porte usano quindi `CloseTimeout`. L'esclusione `noclose` riguarda solo la
-chiusura automatica: un airlock può comunque chiudere o bloccare una porta per
-gestire l'interblocco.
+## Airlock manager
 
-## Configurazione generale del PB
+### Simple airlock
 
-Il PB usa il proprio campo **Custom Data**. Se è vuoto, il programma vi scrive
-i valori predefiniti. Le chiavi riconosciute sono:
+You need two doors. Add the following to their Custom Data:
 
 ```text
-CloseTimeout: 3
-TimeoutVacum: 5
-ExcludeString: noClose
-dePressColor: 255,40,40
-PressColor: 80,160,255
-dePressBlinkLength: 50
-PressBlinkLength: 100
-blinkInterval: 0.8
-```
-
-- `CloseTimeout`: tempo, in secondi, prima della chiusura automatica.
-- `TimeoutVacum`: tempo massimo, in secondi, durante il quale l'hangar attende
-  la depressurizzazione prima di aprire.
-- `dePressColor` e `PressColor`: colori RGB nel formato `R,G,B`.
-- `dePressBlinkLength`, `PressBlinkLength` e `blinkInterval`: parametri delle
-  luci associate agli airlock.
-- `ExcludeString` è conservato nella configurazione, ma al momento non viene
-  usato dal codice per escludere porte. Usa `noclose` nei Custom Data della
-  porta.
-
-## Airlock
-
-### Configurazione delle porte
-
-Servono una porta interna e una esterna. Nei Custom Data di entrambe inserisci
-lo stesso nome di airlock e indica il tipo di porta:
-
-Porta interna:
-
-```text
-airlock: Ingresso
+airlock: name
 int
 ```
 
-Porta esterna:
+Use `int` for the interior door and `ext` for the exterior door.
+
+### Airlock with a vent
+
+You need two doors and one or more air vents. A light, merge block, or
+exterior/hangar vent is optional.
+
+Use the same configuration as for a simple airlock. Names are case-sensitive.
+
+- Put air vents in a group named `name Vent`.
+- Put lights in a group named `name Light`.
+- When the airlock is pressurized, the exterior door is locked.
+- Add a button inside the airlock that runs the programmable block with
+  `pressurize name`.
+- Add a button outside the airlock that runs the programmable block with
+  `depressurize name`.
+
+If you add the parameter `hangar: nameOfHangar`, the airlock will deactivate
+when the hangar vent detects oxygen.
+
+If your airlock is an airlock docking port with a merge block, you can add
+`merge: nameOfMergeBlockWithoutSpace` to the Custom Data.
+
+### custom data on door airlock
+
+
+- `airlock: name` the name of airlock
+- `int` or `ext` is a internal or external door
+- `hangar: nameOfHangar` the name of hangar for disable airlock
+- `merge: nameOfMergeBlockWithoutSpace` name of merge block for airlock with merge block
+- `timeout: n` set a custom timeout for this door
+- `noclose` //disable automatic close
+- `isAnHangarDoor` per far riconoscere allo script i blocchi gate
+
+## Hangar manager
+
+You need a hangar door. If it is a gate, you must add `isAnHangarDoor` to its
+Custom Data.
+
+- Put all hangar doors in a group named `name`.
+- Add `hangar: name` to at least one hangar door's Custom Data.
+- Put the air vent in a group named `name Vent`.
+- Optionally, put a light in a group named `name Light`.
+- Optionally, set `externalVent: nameOfVent` in the Custom Data.
+
+Run the programmable block with `open name`, `close name`, or `toggle name` to
+open, close, or toggle the hangar.
+
+## External air vent
+
+Place an air vent on the outside and add `[externalVent]` to its name to disable airlocks when there is oxygen outside.
+
+## Default parameters
 
 ```text
-airlock: Ingresso
-ext
+CloseTimeout 3       // seconds before closing the door
+TimeoutVacum 5        // seconds to try to depressurize the room
+ExcludeString noClose // string used to exclude a door from closing
+
+// Light parameters
+dePressColor 255,40,40
+PressColor 80,160,255
+dePressBlinkLength 50
+PressBlinkLength 100
+blinkInterval 0.8
 ```
 
-Le righe `int` ed `ext` identificano rispettivamente la porta interna e quella
-esterna. Nota: il parser attuale mantiene `: ` davanti ai valori delle righe
-con i due punti. Perciò il nome effettivo è `: Ingresso`: usa questo prefisso
-nei gruppi (`: Ingresso Vent`, `: Ingresso Light`, `: Ingresso LCD`) e nei
-comandi. I nomi, incluso il prefisso, distinguono maiuscole e minuscole.
 
-### Airlock con ventola
+## Commands
 
-Crea un gruppo di blocchi chiamato `: Ingresso Vent` e aggiungici una o più
-ventole. La prima ventola del gruppo viene usata per leggere il livello di
-ossigeno. Quando il vano è pressurizzato, la porta esterna viene bloccata;
-quando non è pressurizzato, viene bloccata quella interna.
+Run the programmable block with one of these commands:
 
-Gruppi facoltativi:
+### Hangar commands
 
-- `: Ingresso Light`: luci interne per indicare lo stato dell'airlock.
-- `: Ingresso LCD`: pannelli LCD sui quali mostrare lo stato delle porte,
-  l'ossigeno e, se configurati, hangar e docking.
+- `open <hangar-name>`: open the named hangar.
+- `close <hangar-name>`: close the named hangar.
+- `close`: close all doors.
+- `toggle <hangar-name>`: toggle the named hangar between open and closed.
 
-Per collegare un airlock a un hangar, aggiungi alle porte dell'airlock
-(nell'esempio, il nome effettivo diventa `: HangarPrincipale`):
+### Airlock commands
 
-```text
-hangar: HangarPrincipale
-```
-
-Il programma usa il gruppo `: HangarPrincipale Vent` per controllare
-l'ossigeno. L'airlock viene disattivato quando l'hangar rileva almeno il 50%
-di ossigeno.
-
-Per un airlock di docking, puoi aggiungere alle porte:
-
-```text
-merge: Nome del merge block
-```
-
-L'airlock viene disattivato quando il merge block è connesso. Facoltativamente,
-rinomina una ventola esterna includendo `[externalVent]` nel suo nome: se il
-suo livello di ossigeno raggiunge l'80%, gli airlock vengono disattivati.
-Anche per `merge`, il parser aggiunge `: ` al nome: in questo esempio il blocco
-deve chiamarsi `: Nome del merge block`.
-
-### Airlock senza ventola
-
-Le due porte funzionano come interblocco: quando una è aperta, l'altra viene
-bloccata. Le luci facoltative indicano se entrambe le porte sono chiuse.
-
-## Hangar
-
-Per ogni hangar:
-
-1. Crea un gruppo con il nome dell'hangar e inserisci tutte le sue porte.
-2. Nei Custom Data delle porte inserisci:
-
-   ```text
-   hangar: HangarPrincipale
-   ```
-
-3. Il parser dell'hangar include `: ` nel nome letto dai Custom Data: per
-   l'esempio, chiama i gruppi `: HangarPrincipale` e
-   `: HangarPrincipale Vent`. Usa anche `: HangarPrincipale` nei comandi
-   `open`, `close` e `toggle`.
-4. Aggiungi al gruppo `: HangarPrincipale Vent` le ventole che controllano la
-   pressione. Facoltativamente, crea il gruppo `: HangarPrincipale Light` per
-   le luci.
-
-Per porte a saracinesca che non vengono riconosciute automaticamente come
-hangar, aggiungi anche questa riga ai Custom Data:
-
-```text
-isAnHangarDoor
-```
-
-Per collegare l'hangar a un gruppo di ventole che misura l'atmosfera esterna,
-aggiungi ai Custom Data:
-
-```text
-externalVent: NomeGruppoVentoleEsterne
-```
-
-Anche per questo campo il parser include `: ` nel nome: il gruppo deve quindi
-chiamarsi `: NomeGruppoVentoleEsterne`.
-
-Il programma depressurizza l'hangar prima di aprirlo, quando la ventola esterna
-indica che l'ambiente non contiene ossigeno. Se la depressurizzazione non
-termina entro `TimeoutVacum`, le porte vengono comunque aperte. Non è prevista
-la gestione di una valvola o di serbatoi di ossigeno.
-
-## Comandi
-
-Passa uno dei seguenti argomenti al Programmable Block:
-
-| Comando | Effetto |
-| --- | --- |
-| `open <nome-hangar>` | Apre l'hangar indicato. |
-| `close <nome-hangar>` | Chiude l'hangar indicato. |
-| `close` | Chiude tutte le porte normali rilevate sulla griglia. |
-| `toggle <nome-hangar>` | Alterna l'hangar tra aperto e chiuso. |
-| `pressurize <nome-airlock>` | Disattiva la modalità depressurizzazione delle ventole dell'airlock. |
-| `depressurize <nome-airlock>` | Attiva la modalità depressurizzazione delle ventole dell'airlock. |
-| `toggleVent <nome-airlock>` | Inverte la modalità delle ventole dell'airlock. |
-| `update` | Aggiorna la scansione di porte, hangar e gruppi. |
-
-I nomi passati ai comandi devono corrispondere a quelli configurati e
-distinguono maiuscole e minuscole.
+- `pressurize <airlock-name>`: pressurize the named airlock.
+- `depressurize <airlock-name>`: depressurize the named airlock.
+- `toggleVent <airlock-name>`: toggle the vent state of the named airlock.

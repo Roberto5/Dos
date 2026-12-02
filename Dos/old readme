@@ -4,7 +4,7 @@ README
 ## How to use
 
 The script automatically closes doors that do not contain the exclude string
-(`noClose` by default), after the configured timeout.
+`noClose` in custom data after the configured timeout.
 
 You can set a custom timeout for an individual door in its Custom Data:
 
@@ -46,17 +46,16 @@ when the hangar vent detects oxygen.
 If your airlock is an airlock docking port with a merge block, you can add
 `merge: nameOfMergeBlockWithoutSpace` to the Custom Data.
 
-custom data on door airlock
+### custom data on door airlock
 
 
--airlock: name   // the name of airlock
--int or ext  // is a internal or external door
--hangar: nameOfHangar  // the name of hangar for disable airlock
--merge: nameOfMergeBlockWithoutSpace //name of merge block for airlock with merge block
--externalVent: nameOfVentWithoutSpace // for disable airlock is ship is in oxygen atmosphere
--timeout: n  // set a custom timeout for this door
--noclose //disable automatic close
--isAnHangarDoor // for gate
+- `airlock: name` the name of airlock
+- `int` or `ext` is a internal or external door
+- `hangar: nameOfHangar` the name of hangar for disable airlock
+- `merge: nameOfMergeBlockWithoutSpace` name of merge block for airlock with merge block
+- `timeout: n` set a custom timeout for this door
+- `noclose` //disable automatic close
+- `isAnHangarDoor` per far riconoscere allo script i blocchi gate
 
 ## Hangar manager
 
@@ -64,7 +63,7 @@ You need a hangar door. If it is a gate, you must add `isAnHangarDoor` to its
 Custom Data.
 
 - Put all hangar doors in a group named `name`.
-- Add `hangar: name` to the hangar door's Custom Data.
+- Add `hangar: name` to at least one hangar door's Custom Data.
 - Put the air vent in a group named `name Vent`.
 - Optionally, put a light in a group named `name Light`.
 - Optionally, set `externalVent: nameOfVent` in the Custom Data.
@@ -72,18 +71,14 @@ Custom Data.
 Run the programmable block with `open name`, `close name`, or `toggle name` to
 open, close, or toggle the hangar.
 
-## Oxygen tank manager
+## External air vent
 
-To depressurize a large hangar, you need one or more empty oxygen tanks. You
-can connect these vacuum tanks to a connector named `Valve`.
-
-The script opens this valve only when depressurizing or pressurizing an airlock
-or hangar.
+Place an air vent on the outside and add `[externalVent]` to its name to disable airlocks when there is oxygen outside.
 
 ## Default parameters
 
 ```text
-CloseTimeout 2       // seconds before closing the door
+CloseTimeout 3       // seconds before closing the door
 TimeoutVacum 5        // seconds to try to depressurize the room
 ExcludeString noClose // string used to exclude a door from closing
 
