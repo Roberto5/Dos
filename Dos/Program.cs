@@ -105,8 +105,15 @@ namespace IngameScript
             string value = "";
             argument = argument.Trim();
             int separator = argument.IndexOf(' ');
-            command = argument.Substring(0, separator).Trim();
-            value = argument.Substring(separator).Trim();
+            if (separator >= 0)
+            {
+                command = argument.Substring(0, separator).Trim();
+                value = argument.Substring(separator).Trim();
+            }
+            else
+            {
+                command = argument.Trim();
+            }
 
             Airlock a;
             switch (command)
@@ -157,7 +164,7 @@ namespace IngameScript
                     door.close();
                 else
                 {
-                    if (door.isOpen()) //la porta è aperta
+                    if (door.isOpen()&& !door.data.noclose) //la porta è aperta
                     {
                         b = true;
                         //imposto il timer se non è impostato
@@ -208,7 +215,7 @@ namespace IngameScript
                 if (separator <= 0 || separator == line.Length - 1) continue;
 
                 string name = line.Substring(0, separator);
-                string value = line.Substring(separator).Trim();
+                string value = line.Substring(separator+1).Trim();
                 int intValue;
                 float floatValue;
                 Color colorValue;

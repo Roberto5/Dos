@@ -146,7 +146,10 @@ namespace IngameScript
                         oxi.airlock = a.Vent[0].GetOxygenLevel();
                     }
                     //oxigen external
-                    oxi.external = ExternalVent.GetOxygenLevel();
+                    if (ExternalVent != null)
+                    {
+                        oxi.external = ExternalVent.GetOxygenLevel();
+                    }
                     /*
                     l'arilock è attivo se:
                     -ha almeno 1 porta interna e una esterna
