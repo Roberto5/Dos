@@ -2,3 +2,4 @@ output/
 *.cache
 *.dll
 *.pdb
+*Dos.sourcelink.json
